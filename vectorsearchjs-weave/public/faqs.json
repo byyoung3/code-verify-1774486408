@@ -1,0 +1,42 @@
+[
+  {
+    "id": "faq-001",
+    "title": "How do I reset my password?",
+    "category": "account",
+    "tags": ["login", "password", "security"],
+    "answer": "Open account settings, choose security, and use the password reset flow.",
+    "url": "/help/reset-password"
+  },
+  {
+    "id": "faq-002",
+    "title": "How do I change my payment method?",
+    "category": "billing",
+    "tags": ["billing", "subscription", "card"],
+    "answer": "Go to billing settings and update your saved payment method.",
+    "url": "/help/payment-method"
+  },
+  {
+    "id": "faq-003",
+    "title": "How do I cancel my subscription?",
+    "category": "billing",
+    "tags": ["billing", "subscription", "cancel"],
+    "answer": "Open your subscription page and select cancel plan.",
+    "url": "/help/cancel-subscription"
+  },
+  {
+    "id": "faq-004",
+    "title": "Why is my dashboard loading slowly?",
+    "category": "performance",
+    "tags": ["performance", "dashboard", "speed"],
+    "answer": "Slow loading can happen when very large reports or heavy media are opened.",
+    "url": "/help/slow-dashboard"
+  },
+  {
+    "id": "faq-005",
+    "title": "How can I export a report?",
+    "category": "reports",
+    "tags": ["reports", "export", "download"],
+    "answer": "Use the export menu on the report page to download or share your report.",
+    "url": "/help/export-report"
+  }
+]

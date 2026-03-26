@@ -1,0 +1,16 @@
+{
+  "name": "vectorsearchjs-weave",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "http-server public -p 8080 --cors -c-1",
+    "eval": "node eval/eval-search.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "weave": "^0.12.1"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

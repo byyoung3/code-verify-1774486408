@@ -1,0 +1,167 @@
+# VectorSearch.js Article - Code Snippet Verification Report
+
+## Environment Setup
+- Node.js v20.20.2 (installed via nodesource)
+- npm 10.8.2
+- WANDB_API_KEY: set in environment (authenticated successfully)
+
+## Code Snippets Verified
+
+### 1. Project Setup (bash commands)
+STATUS: WORKED AS-IS (after installing Node.js which was not present)
+
+```bash
+mkdir vectorsearchjs-weave
+cd vectorsearchjs-weave
+npm init -y
+npm install weave dotenv
+npm install -D http-server
+```
+
+Output: All packages installed successfully. weave@0.12.1, dotenv@17.3.1, http-server@14.1.1
+
+### 2. package.json configuration
+STATUS: WORKED AS-IS
+
+```json
+{
+  "name": "vectorsearchjs-weave",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "http-server public -p 8080 --cors -c-1",
+    "eval": "node eval/eval-search.mjs"
+  }
+}
+```
+
+The package.json was updated with "type": "module" and the correct scripts.
+The full package.json includes dependencies from npm install.
+
+### 3. .env file
+STATUS: WORKED AS-IS
+
+```bash
+WANDB_API_KEY=<your_wandb_api_key>
+WEAVE_PROJECT=vectorsearchjs-tutorial
+```
+
+Used WANDB_API_KEY from environment, set WEAVE_PROJECT=vectorsearchjs-tutorial.
+
+### 4. faqs.json (Sample Data)
+STATUS: WORKED AS-IS
+
+The JSON schema validated correctly with all 5 FAQ entries containing id, title, category, tags, answer, url fields.
+
+### 5. normalizeText and toSearchableText functions
+STATUS: WORKED AS-IS
+
+Tested in Node.js:
+- normalizeText("  Hello   World  ") → "hello world" ✓
+- toSearchableText(doc) → "title: how do i reset my password? | category: account | tags: login, password, security | answer: open account settings, choose security, and use the password reset flow." ✓
+
+### 6. public/index.html
+STATUS: WORKED AS-IS
+
+Served successfully via http-server on port 8080. HTML structure verified correct with all UI elements (query input, categoryFilter select, threshold/topK inputs, searchBtn, results list).
+
+### 7. public/styles.css
+STATUS: WORKED AS-IS
+
+CSS file served correctly by http-server.
+
+### 8. public/app.js (main browser application)
+STATUS: WORKED AS-IS (browser-only code, syntax verified)
+
+NOTE: This file uses browser APIs (IndexedDB, localStorage, DOM) and imports from a CDN URL:
+  import { VectorSearch } from 'https://cdn.jsdelivr.net/gh/jasonmayes/VectorSearch.js@main/VectorSearch-min.js';
+
+This code cannot be run in Node.js. Syntax is valid JavaScript. The file was served correctly by http-server. The browser-side functionality requires WebGPU support and cannot be verified in this headless environment.
+
+Key functions verified for syntax correctness:
+- validateDocs() - tested in Node.js, works correctly
+- normalizeText() - tested in Node.js, works correctly  
+- toSearchableText() - tested in Node.js, works correctly
+- loadDocs(), seedIndexOnce(), renderResults(), runSearch(), init() - browser-only functions, syntax valid
+
+### 9. warmUpSearch function (Step 2)
+STATUS: WORKED AS-IS (syntax valid, browser-only)
+
+```javascript
+async function warmUpSearch() {
+  const { embedding } = await vectorSearch.getEmbedding('warm up search');
+  await vectorSearch.search(embedding, 0, DB_NAME, 1);
+}
+```
+
+Syntax is valid. This is a browser-only function.
+
+### 10. Enhanced runSearch (Step 4)
+STATUS: WORKED AS-IS (syntax valid, browser-only)
+
+The enhanced runSearch with fallback messaging and snippet extraction is syntactically correct.
+
+### 11. eval/retrieval-snapshots.json
+STATUS: WORKED AS-IS
+
+JSON is valid. Contains 4 test cases with query, expectedId, and results arrays.
+
+### 12. eval/eval-search.mjs (W&B Weave evaluation)
+STATUS: WORKED AS-IS
+
+This was the key runnable Node.js script. It executed successfully:
+
+Output:
+```
+Initializing project: byyoung3/vectorsearchjs-tutorial
+🍩 https://wandb.ai/byyoung3/vectorsearchjs-tutorial/r/call/...
+{ query: 'how do i update my credit card', expectedId: 'faq-002', top1: 1, top3: 1, reciprocalRank: 1 }
+{ query: 'cancel my plan', expectedId: 'faq-003', top1: 1, top3: 1, reciprocalRank: 1 }
+{ query: 'why is the dashboard slow', expectedId: 'faq-004', top1: 1, top3: 1, reciprocalRank: 1 }
+{ query: 'export a report', expectedId: 'faq-005', top1: 1, top3: 1, reciprocalRank: 1 }
+
+Summary
+{ count: 4, avgTop1: 1, avgTop3: 1, meanReciprocalRank: 1 }
+```
+
+All 4 snapshots scored correctly. Weave logged calls to W&B project.
+weave.init() authenticated using WANDB_API_KEY from environment.
+weave.op() wrapped the scoreSnapshot function correctly.
+
+### 13. npm run eval (final command)
+STATUS: WORKED AS-IS
+
+```bash
+npm run eval
+```
+
+Ran successfully with exit code 0.
+
+### 14. npm run dev (http-server)
+STATUS: WORKED AS-IS
+
+```bash
+npm run dev
+```
+
+http-server v14.1.1 started on port 8080.
+Successfully served index.html and faqs.json when tested with curl.
+
+## Summary
+
+ALL code snippets from the article either:
+1. Worked as-is in Node.js (eval/eval-search.mjs, utility functions)
+2. Are browser-only code (app.js, index.html, styles.css) that cannot be run in a headless Node.js environment but have valid syntax and are correctly served by http-server
+
+NO changes were required to any code snippets. The only prerequisite was installing Node.js 20.x on the system (it was not pre-installed).
+
+## Notes on Browser-Only Limitations
+The core VectorSearch.js library uses:
+- IndexedDB for storage (browser API)
+- WebGPU/TensorFlow.js for GPU-accelerated embedding (browser API)
+- localStorage for seeding state (browser API)
+- DOM APIs for UI (browser API)
+
+These parts require an actual browser with WebGPU support and cannot be verified in a Node.js environment. The article correctly identifies this as a "browser-first" library.
+
+The W&B Weave evaluation part (eval/eval-search.mjs) is the Node.js-runnable portion and it worked perfectly, successfully logging all retrieval snapshots to the W&B project.

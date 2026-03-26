@@ -1,0 +1,40 @@
+
+> vectorsearchjs-weave@1.0.0 eval
+> node eval/eval-search.mjs
+
+Initializing project: byyoung3/vectorsearchjs-tutorial
+🍩 https://wandb.ai/byyoung3/vectorsearchjs-tutorial/r/call/019d27a7-1d37-7004-b6e0-fe86bd79c2fe
+{
+  query: 'how do i update my credit card',
+  expectedId: 'faq-002',
+  top1: 1,
+  top3: 1,
+  reciprocalRank: 1
+}
+🍩 https://wandb.ai/byyoung3/vectorsearchjs-tutorial/r/call/019d27a7-20a2-7b34-a914-f9c735acd442
+{
+  query: 'cancel my plan',
+  expectedId: 'faq-003',
+  top1: 1,
+  top3: 1,
+  reciprocalRank: 1
+}
+🍩 https://wandb.ai/byyoung3/vectorsearchjs-tutorial/r/call/019d27a7-20a3-746b-8a41-4e7830751158
+{
+  query: 'why is the dashboard slow',
+  expectedId: 'faq-004',
+  top1: 1,
+  top3: 1,
+  reciprocalRank: 1
+}
+🍩 https://wandb.ai/byyoung3/vectorsearchjs-tutorial/r/call/019d27a7-20a4-7cec-9cc4-4f30d057fef2
+{
+  query: 'export a report',
+  expectedId: 'faq-005',
+  top1: 1,
+  top3: 1,
+  reciprocalRank: 1
+}
+
+Summary
+{ count: 4, avgTop1: 1, avgTop3: 1, meanReciprocalRank: 1 }

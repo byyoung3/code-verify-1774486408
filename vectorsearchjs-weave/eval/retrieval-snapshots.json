@@ -1,0 +1,22 @@
+[
+  {
+    "query": "how do i update my credit card",
+    "expectedId": "faq-002",
+    "results": ["faq-002", "faq-003", "faq-001"]
+  },
+  {
+    "query": "cancel my plan",
+    "expectedId": "faq-003",
+    "results": ["faq-003", "faq-002", "faq-005"]
+  },
+  {
+    "query": "why is the dashboard slow",
+    "expectedId": "faq-004",
+    "results": ["faq-004", "faq-005", "faq-002"]
+  },
+  {
+    "query": "export a report",
+    "expectedId": "faq-005",
+    "results": ["faq-005", "faq-004", "faq-002"]
+  }
+]
